@@ -1,0 +1,21 @@
+Device
+
+│
+
+├── Fingerprint
+
+├── Discovery
+
+├── Capability
+
+├── Evidence
+
+├── Recommendation
+
+├── Plugin
+
+├── Firmware
+
+├── Knowledge
+
+└── Session
