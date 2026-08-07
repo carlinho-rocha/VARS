@@ -1,0 +1,31 @@
+Título
+
+Evidence First
+
+Status
+
+Accepted
+
+Descrição
+
+Toda informação produzida pelo VARS deverá possuir uma evidência.
+
+Exemplo
+
+HTTP Response
+
+UART Log
+
+SPI Dump
+
+PCAP
+
+Firmware
+
+Screenshot
+
+Nunca será permitido armazenar hipóteses como fatos.
+
+Impacto
+
+Todo módulo deverá informar a origem de cada descoberta.
