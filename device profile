@@ -1,0 +1,53 @@
+vendor: Veepai
+
+model: VP
+
+cpu: Ingenic JZ_T23DL
+
+sensor: GC1084
+
+firmware: 20.110.100.16
+
+kernel: Linux 3.10
+
+services:
+
+  http:
+
+    port: 81
+
+capabilities:
+
+  ai: true
+
+  g711: true
+
+  uart: true
+
+  onvif: disabled
+
+  snapshot: unknown
+
+  rtsp: unknown
+
+cgi:
+
+  - get_status.cgi
+
+  - get_params.cgi
+
+credentials:
+
+  username: admin
+
+  password: 888888
+
+evidence:
+
+  - HTTP 200 /get_status.cgi
+
+  - HTTP 200 /get_params.cgi
+
+  - UART Bootlog
+
+  - Wireshark Capture
