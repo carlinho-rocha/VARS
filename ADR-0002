@@ -1,0 +1,15 @@
+Título
+
+Vendor Agnostic Core
+
+Status
+
+Accepted
+
+Descrição
+
+O Core nunca conhecerá fabricantes.
+
+O Core conhecerá apenas Devices.
+
+Fabricantes existirão apenas através de Plugins.
