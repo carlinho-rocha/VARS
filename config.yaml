@@ -1,0 +1,31 @@
+application:
+
+  name: VARS
+
+  version: 0.1.0-alpha
+
+scanner:
+
+  timeout: 5
+
+  retries: 2
+
+database:
+
+  engine: sqlite
+
+  filename: knowledge.db
+
+reports:
+
+  html: true
+
+  json: true
+
+plugins:
+
+  auto_load: true
+
+logging:
+
+  level: INFO

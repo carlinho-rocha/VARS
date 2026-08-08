@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vars"
+version = "0.1.0-alpha"
+description = "Vendor Agnostic Reverse Suite"
+readme = "README.md"
+requires-python = ">=3.12"
+
+authors = [
+    { name="Carlos Rocha" }
+]
+
+dependencies = [
+    "httpx>=0.28",
+    "PyYAML>=6.0",
+    "SQLAlchemy>=2.0",
+    "typer>=0.16",
+    "rich>=14.0",
+    "pydantic>=2.11"
+]
+
+[project.optional-dependencies]
+
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "ruff",
+    "mypy"
+]
+
+[project.scripts]
+
+vars = "vars:app"
+
+[tool.black]
+
+line-length = 88
+
+[tool.ruff]
+
+line-length = 88
+
+[tool.pytest.ini_options]
+
+testpaths = [
+    "tests"
+]

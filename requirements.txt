@@ -1,0 +1,13 @@
+httpx
+PyYAML
+SQLAlchemy
+typer
+rich
+pydantic
+
+pytest
+pytest-cov
+
+black
+ruff
+mypy

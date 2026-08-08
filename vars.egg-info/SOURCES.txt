@@ -1,0 +1,11 @@
+LICENSE
+README.md
+pyproject.toml
+vars.egg-info/PKG-INFO
+vars.egg-info/SOURCES.txt
+vars.egg-info/dependency_links.txt
+vars.egg-info/entry_points.txt
+vars.egg-info/requires.txt
+vars.egg-info/top_level.txt
+vars_core/__init__.py
+vars_core/version.py
