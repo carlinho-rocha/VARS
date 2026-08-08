@@ -1,30 +1,34 @@
 """
-Main Application Object
+Main Application object.
 """
 
-from dataclasses import dataclass
+from __future__ import annotations
 
-from .version import APP_NAME
-from .version import VERSION
+from dataclasses import dataclass, field
+
+from .container import ServiceContainer
+from .logger import Logger
 
 
 @dataclass(slots=True)
 class Application:
+    """Main application."""
 
-    name: str = APP_NAME
+    container: ServiceContainer = field(default_factory=ServiceContainer)
 
-    version: str = VERSION
+    def startup(self) -> None:
+        """Initialize the application."""
 
-    def startup(self):
+        logger = Logger()
 
-        print()
+        self.container.register(Logger, logger)
 
-        print(self.name)
+        logger.info("SYSTEM", "Starting VARS")
 
-        print(f"Version {self.version}")
+        logger.info("CONTAINER", "Service Container initialized")
 
-        print()
+        logger.success("SYSTEM", "Application initialized")
 
-        print("Application initialized.")
-
-        print()
+    @property
+    def logger(self) -> Logger:
+        return self.container.resolve(Logger)

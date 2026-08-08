@@ -1,48 +1,32 @@
 """
-VARS Service Container
-
-Responsável por registrar e fornecer serviços para a aplicação.
+Simple Dependency Injection Container.
 """
+
+from __future__ import annotations
 
 from typing import Any
 
 
 class ServiceContainer:
-    """Container simples para registro e resolução de serviços."""
 
     def __init__(self) -> None:
-        self._services: dict[str, Any] = {}
+        self._services: dict[type[Any], Any] = {}
 
-    def register(self, name: str, instance: Any) -> None:
-        """
-        Registra uma instância no container.
-        """
-        self._services[name] = instance
+    def register(self, service: type[Any], instance: Any) -> None:
+        self._services[service] = instance
 
-    def resolve(self, name: str) -> Any:
-        """
-        Obtém uma instância registrada.
-        """
-        if name not in self._services:
-            raise KeyError(f"Service '{name}' is not registered.")
+    def resolve(self, service: type[Any]) -> Any:
 
-        return self._services[name]
+        if service not in self._services:
+            raise KeyError(f"{service.__name__} not registered.")
 
-    def exists(self, name: str) -> bool:
-        """
-        Verifica se um serviço existe.
-        """
-        return name in self._services
+        return self._services[service]
 
-    def remove(self, name: str) -> None:
-        """
-        Remove um serviço.
-        """
-        if name in self._services:
-            del self._services[name]
+    def exists(self, service: type[Any]) -> bool:
+        return service in self._services
+
+    def remove(self, service: type[Any]) -> None:
+        self._services.pop(service, None)
 
     def clear(self) -> None:
-        """
-        Remove todos os serviços.
-        """
         self._services.clear()

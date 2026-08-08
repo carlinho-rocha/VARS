@@ -1,3 +1,4 @@
+from vars_core.core import Logger
 from vars_core.core import ServiceContainer
 
 
@@ -5,38 +6,34 @@ def test_register_and_resolve():
 
     container = ServiceContainer()
 
-    obj = object()
+    logger = Logger()
 
-    container.register("logger", obj)
+    container.register(Logger, logger)
 
-    assert container.exists("logger")
+    assert container.exists(Logger)
 
-    assert container.resolve("logger") is obj
+    assert container.resolve(Logger) is logger
 
 
 def test_remove():
 
     container = ServiceContainer()
 
-    obj = object()
+    logger = Logger()
 
-    container.register("service", obj)
+    container.register(Logger, logger)
 
-    container.remove("service")
+    container.remove(Logger)
 
-    assert not container.exists("service")
+    assert not container.exists(Logger)
 
 
 def test_clear():
 
     container = ServiceContainer()
 
-    container.register("a", object())
-
-    container.register("b", object())
+    container.register(Logger, Logger())
 
     container.clear()
 
-    assert not container.exists("a")
-
-    assert not container.exists("b")
+    assert not container.exists(Logger)
