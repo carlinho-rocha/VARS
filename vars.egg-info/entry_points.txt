@@ -1,2 +1,2 @@
 [console_scripts]
-vars = vars:app
+vars = vars_core.cli:app

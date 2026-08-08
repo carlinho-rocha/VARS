@@ -1,0 +1,41 @@
+Metadata-Version: 2.4
+Name: vars
+Version: 0.1.0a1
+Summary: Vendor Agnostic Reverse Suite
+Author: Carlos Rocha
+License: MIT
+Keywords: camera,onvif,rtsp,reverse-engineering,iot,embedded
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: httpx>=0.28
+Requires-Dist: rich>=14.0
+Requires-Dist: typer>=0.16
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: SQLAlchemy>=2.0
+Requires-Dist: pydantic>=2.11
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: black; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Dynamic: license-file
+
+# VARS
+
+Vendor Agnostic Reverse Suite
+
+## Mission
+
+Reverse engineering framework for embedded network devices.
+
+## Current Status
+
+0.1.0-alpha
+
+## Commands
+
+vars version
+
+vars doctor

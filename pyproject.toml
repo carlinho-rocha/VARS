@@ -1,24 +1,35 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=69.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "vars"
-version = "0.1.0-alpha"
+version = "0.1.0a1"
 description = "Vendor Agnostic Reverse Suite"
 readme = "README.md"
 requires-python = ">=3.12"
 
 authors = [
-    { name="Carlos Rocha" }
+    {name = "Carlos Rocha"}
+]
+
+license = {text = "MIT"}
+
+keywords = [
+    "camera",
+    "onvif",
+    "rtsp",
+    "reverse-engineering",
+    "iot",
+    "embedded"
 ]
 
 dependencies = [
     "httpx>=0.28",
+    "rich>=14.0",
+    "typer>=0.16",
     "PyYAML>=6.0",
     "SQLAlchemy>=2.0",
-    "typer>=0.16",
-    "rich>=14.0",
     "pydantic>=2.11"
 ]
 
@@ -27,14 +38,14 @@ dependencies = [
 dev = [
     "pytest",
     "pytest-cov",
-    "black",
     "ruff",
+    "black",
     "mypy"
 ]
 
 [project.scripts]
 
-vars = "vars:app"
+vars = "vars_core.cli:app"
 
 [tool.black]
 
@@ -46,6 +57,4 @@ line-length = 88
 
 [tool.pytest.ini_options]
 
-testpaths = [
-    "tests"
-]
+testpaths = ["tests"]
